@@ -11,7 +11,7 @@ const SearchBar = ({ children }) => {
 	const search = async (searchTerm, signal) => {
 		try {
 			const response = await fetch(
-				"http://localhost:3000/api/search?pretraga=" + searchTerm,
+				"http://localhost:3000/api/search?query=" + searchTerm,
 				{ signal },
 			);
 			const data = await response.json();

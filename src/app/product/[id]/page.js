@@ -42,7 +42,7 @@ const ProductId = async ({ params }) => {
 
 					<div className="product-stock">
 						<span className="badge">{data.availabilityStatus}</span>
-						<span>Na stanju: {data.stock}</span>
+						<span>In stock: {data.stock}</span>
 					</div>
 				</div>
 			</div>
