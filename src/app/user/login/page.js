@@ -1,51 +1,56 @@
 "use client";
 import { useState } from "react";
+import { auth } from "@/app/firebase";
+import { signInWithEmailAndPassword } from "firebase/auth";
 
 const Login = () => {
-	const [username, setUsername] = useState("");
+	const [email, setEmail] = useState("");
 	const [password, setPassword] = useState("");
 	const [errorMessage, setErrorMessage] = useState("");
 
 	const loginUser = async (e) => {
 		e.preventDefault();
-		if (username.trim() === "" || password.trim() === "") {
-			setErrorMessage("Please enter both your username and password.");
+		if (email.trim() === "" || password.trim() === "") {
+			setErrorMessage("Please enter email and password");
 			return;
 		}
-
-		const response = await fetch("/api/auth_user", {
-			method: "POST",
-			headers: { "Content-Type": "application/json" },
-			body: JSON.stringify({
-				username: username,
-				password: password,
-				expiresInMins: 30, // optional, defaults to 60
-			}),
-			credentials: "include", // Include cookies (e.g., accessToken) in the request
-		});
-
-		if (response.status !== 200) {
-			setErrorMessage("We couldn't log you in. Please try again.");
-			return;
+		try {
+			await signInWithEmailAndPassword(auth, email, password);
+			window.location.href = "/";
+		} catch (error) {
+			switch (error.code) {
+				case "auth/invalid-credential":
+					setErrorMessage("Wrong email or password.");
+					break;
+				case "auth/invalid-email":
+					setErrorMessage("Please enter a valid email address.");
+					break;
+				case "auth/user-disabled":
+					setErrorMessage("This account has been disabled.");
+					break;
+				case "auth/too-many-requests":
+					setErrorMessage("Too many attempts. Try again later.");
+					break;
+				case "auth/network-request-failed":
+					setErrorMessage("Network error. Please try again.");
+					break;
+				default:
+					setErrorMessage("Something went wrong.");
+			}
 		}
-		setErrorMessage("");
-
-		const data = await response.json();
-		localStorage.setItem("token", data.token);
 	};
-
 	return (
 		<main className="login-page">
 			<h1>Login</h1>
 
 			<form onSubmit={loginUser} className="product-form">
-				<label htmlFor="username">Username</label>
+				<label htmlFor="email">Email</label>
 				<input
 					type="text"
-					id="username"
-					name="username"
-					value={username}
-					onChange={(e) => setUsername(e.target.value)}
+					id="email"
+					name="email"
+					value={email}
+					onChange={(e) => setEmail(e.target.value)}
 				/>
 
 				<label htmlFor="password">Password</label>
@@ -60,6 +65,7 @@ const Login = () => {
 				<button type="submit" className="btn">
 					Login
 				</button>
+				<a href="/user/register">Don't have an account? Register</a>
 			</form>
 		</main>
 	);

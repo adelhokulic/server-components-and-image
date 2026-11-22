@@ -1,6 +1,6 @@
 import ProductCard from "@/components/ProductCard";
-import { getAllProducts } from "@/services/productService";
 import SearchBar from "@/components/searchBar";
+import { getAllProducts } from "@/services/productService";
 
 export default async function Home() {
 	const data = await getAllProducts();

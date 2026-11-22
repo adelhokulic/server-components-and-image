@@ -10,7 +10,9 @@ const Register = () => {
 	const [errorMessage, setErrorMessage] = useState("");
 	const [addedProduct, setAddedProduct] = useState(null);
 
-	const addProduct = async () => {
+	const addProduct = async (e) => {
+		e.preventDefault();
+
 		if (
 			title.trim() === "" ||
 			description.trim() === "" ||
@@ -46,7 +48,7 @@ const Register = () => {
 			</a>
 			<h1>Add Product</h1>
 
-			<form className="product-form">
+			<form onSubmit={addProduct} className="product-form">
 				<label htmlFor="title">Title</label>
 				<input
 					type="text"
@@ -91,7 +93,7 @@ const Register = () => {
 
 				{errorMessage && <p className="form-error">{errorMessage}</p>}
 
-				<button type="button" className="btn" onClick={addProduct}>
+				<button type="submit" className="btn">
 					Add Product
 				</button>
 			</form>

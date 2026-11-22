@@ -7,6 +7,7 @@ const SearchBar = ({ children }) => {
 	const [searchTerm, setSearchTerm] = useState("");
 	const [searchResults, setSearchResults] = useState([]);
 	const [isSearching, setIsSearching] = useState(false);
+
 	const search = async (searchTerm, signal) => {
 		try {
 			const response = await fetch(
@@ -31,11 +32,11 @@ const SearchBar = ({ children }) => {
 			return;
 		}
 		setIsSearching(true);
-
 		const controller = new AbortController();
 		const newTimer = setTimeout(() => {
 			search(searchTerm, controller.signal);
 		}, 300);
+
 		return () => {
 			clearTimeout(newTimer);
 			controller.abort();
@@ -43,7 +44,7 @@ const SearchBar = ({ children }) => {
 	}, [searchTerm]);
 	return (
 		<>
-			<form className="search-bar">
+			<form className="search-bar" onSubmit={(e) => e.preventDefault()}>
 				<input
 					type="text"
 					onChange={(e) => setSearchTerm(e.target.value)}
@@ -51,11 +52,12 @@ const SearchBar = ({ children }) => {
 					placeholder="Type Product Name...."
 				/>
 			</form>
+
 			{searchTerm.trim() ? (
 				<>
 					<h1>Products</h1>
 					{searchResults.length === 0 && !isSearching && (
-						<p className="not-found">No product found with that name“</p>
+						<p className="not-found">No product found with that name</p>
 					)}
 
 					<div className="products">
