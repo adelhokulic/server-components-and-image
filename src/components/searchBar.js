@@ -2,6 +2,12 @@
 
 import { useEffect, useState } from "react";
 import ProductCard from "./ProductCard";
+import Container from "react-bootstrap/Container";
+import Form from "react-bootstrap/Form";
+import InputGroup from "react-bootstrap/InputGroup";
+import Row from "react-bootstrap/Row";
+import Col from "react-bootstrap/Col";
+import Spinner from "react-bootstrap/Spinner";
 
 const SearchBar = ({ children }) => {
 	const [searchTerm, setSearchTerm] = useState("");
@@ -43,33 +49,66 @@ const SearchBar = ({ children }) => {
 		};
 	}, [searchTerm]);
 	return (
-		<>
-			<form className="search-bar" onSubmit={(e) => e.preventDefault()}>
-				<input
-					type="text"
-					onChange={(e) => setSearchTerm(e.target.value)}
-					className="search-input"
-					placeholder="Type Product Name...."
-				/>
-			</form>
+		<Container as="main" className="page-main">
+			<section className="hero-card">
+				<p className="hero-label">My Shop</p>
+				<h1 className="hero-title">Discover products</h1>
+				<p className="hero-text">
+					Browse the whole catalog or search for a product by its name.
+				</p>
+				<Form onSubmit={(e) => e.preventDefault()} role="search">
+					<InputGroup className="search-group">
+						<InputGroup.Text aria-hidden="true">
+							<svg
+								width="18"
+								height="18"
+								viewBox="0 0 24 24"
+								fill="none"
+								stroke="currentColor"
+								strokeWidth="2.2"
+								strokeLinecap="round"
+								strokeLinejoin="round"
+							>
+								<circle cx="11" cy="11" r="7" />
+								<path d="m20 20-3.5-3.5" />
+							</svg>
+						</InputGroup.Text>
+						<Form.Control
+							type="text"
+							onChange={(e) => setSearchTerm(e.target.value)}
+							placeholder="Type Product Name...."
+							aria-label="Search products"
+						/>
+					</InputGroup>
+				</Form>
+			</section>
 
 			{searchTerm.trim() ? (
 				<>
-					<h1>Products</h1>
+					<div className="section-head">
+						<h2 className="section-title">Products</h2>
+						{isSearching && (
+							<Spinner animation="border" size="sm" role="status" />
+						)}
+					</div>
 					{searchResults.length === 0 && !isSearching && (
-						<p className="not-found">No product found with that name</p>
+						<p className="empty-state">No product found with that name</p>
 					)}
 
-					<div className="products">
+					<Row xs={1} sm={2} lg={3} className="g-4">
 						{searchResults.map((product) => {
-							return <ProductCard key={product.id} product={product} />;
+							return (
+								<Col key={product.id}>
+									<ProductCard product={product} />
+								</Col>
+							);
 						})}
-					</div>
+					</Row>
 				</>
 			) : (
 				children
 			)}
-		</>
+		</Container>
 	);
 };
 

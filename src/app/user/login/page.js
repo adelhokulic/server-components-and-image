@@ -1,5 +1,8 @@
 "use client";
 import { useState } from "react";
+import Form from "react-bootstrap/Form";
+import Button from "react-bootstrap/Button";
+import Alert from "react-bootstrap/Alert";
 import { auth } from "@/app/firebase";
 import { signInWithEmailAndPassword } from "firebase/auth";
 
@@ -40,33 +43,51 @@ const Login = () => {
 		}
 	};
 	return (
-		<main className="login-page">
-			<h1>Login</h1>
+		<main className="auth-page">
+			<div className="auth-card form-card">
+				<span className="auth-logo">
+					My Shop<span className="brand-dot">.</span>
+				</span>
+				<h1 className="page-title">Login</h1>
+				<p className="auth-subtitle">
+					Welcome back. Sign in to see the products.
+				</p>
 
-			<form onSubmit={loginUser} className="product-form">
-				<label htmlFor="email">Email</label>
-				<input
-					type="text"
-					id="email"
-					name="email"
-					value={email}
-					onChange={(e) => setEmail(e.target.value)}
-				/>
+				<Form onSubmit={loginUser} className="d-flex flex-column gap-3">
+					<Form.Group controlId="email">
+						<Form.Label>Email</Form.Label>
+						<Form.Control
+							type="text"
+							name="email"
+							value={email}
+							onChange={(e) => setEmail(e.target.value)}
+						/>
+					</Form.Group>
 
-				<label htmlFor="password">Password</label>
-				<input
-					id="password"
-					name="password"
-					type="password"
-					value={password}
-					onChange={(e) => setPassword(e.target.value)}
-				/>
-				{errorMessage && <p className="form-error">{errorMessage}</p>}
-				<button type="submit" className="btn">
-					Login
-				</button>
-				<a href="/user/register">Don't have an account? Register</a>
-			</form>
+					<Form.Group controlId="password">
+						<Form.Label>Password</Form.Label>
+						<Form.Control
+							type="password"
+							name="password"
+							value={password}
+							onChange={(e) => setPassword(e.target.value)}
+						/>
+					</Form.Group>
+
+					{errorMessage && (
+						<Alert variant="danger" className="mb-0">
+							{errorMessage}
+						</Alert>
+					)}
+
+					<Button type="submit" size="lg">
+						Login
+					</Button>
+				</Form>
+				<a href="/user/register" className="auth-switch">
+					Don't have an account? Register
+				</a>
+			</div>
 		</main>
 	);
 };

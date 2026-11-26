@@ -16,7 +16,7 @@ const AuthProvider = ({ children }) => {
 		return auth.onAuthStateChanged(setupInitialUser);
 	}, []);
 
-	const setupInitialUser = async (authUser) => {
+	const setupInitialUser = (authUser) => {
 		if (authUser) {
 			setUser(authUser);
 			setLoggedIn(true);
