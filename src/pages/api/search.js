@@ -1,14 +1,15 @@
-import { searchProductByQuery } from "@/services/productService";
+import { getProductsFromFirebase } from "@/services/productService";
 
 const Handler = async (req, res) => {
 	if (!req.query.query) {
-		return res
-			.status(400)
-			.json({ message: "Please provide a search term." });
+		return res.status(400).json({ message: "Please provide a search term." });
 	}
 
-	const data = await searchProductByQuery(req.query.query);
-	res.status(200).json(data.products);
+	const products = await getProductsFromFirebase();
+	const results = products.filter((product) =>
+		product.title.toLowerCase().includes(req.query.query.toLowerCase()),
+	);
+	res.status(200).json(results);
 };
 
 export default Handler;

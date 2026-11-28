@@ -19,9 +19,14 @@ const Handler = async (req, res) => {
 	) {
 		return res.status(400).json({ message: "Data not valid" });
 	}
-
-	const newProduct = await addProduct(title, description, price, thumbnail);
-	res.status(201).json(newProduct);
+	try {
+		const newProduct = await addProduct(title, description, price, thumbnail);
+		res.status(201).json(newProduct);
+	} catch (error) {
+		res
+			.status(500)
+			.json({ message: "Could not save the product. Please try again." });
+	}
 };
 
 export default Handler;

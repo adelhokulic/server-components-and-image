@@ -3,7 +3,7 @@
 import { createContext, useContext, useEffect, useState } from "react";
 import { auth } from "../firebase";
 
-export const AuthContext = createContext({});
+const AuthContext = createContext({});
 export const useAuth = () => {
 	return useContext(AuthContext);
 };
@@ -28,7 +28,7 @@ const AuthProvider = ({ children }) => {
 	};
 
 	return (
-		<AuthContext.Provider value={{ user, loggedIn, isLoading }}>
+		<AuthContext.Provider value={{ user, loggedIn }}>
 			{!isLoading && children}
 		</AuthContext.Provider>
 	);

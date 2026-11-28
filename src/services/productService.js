@@ -1,42 +1,71 @@
-export const getAllProducts = async (limit = 9) => {
-	const response = await fetch(
-		`${process.env.PRODUCT_API_URL}products?limit=${limit}`,
-		{
-			next: {
-				revalidate: 3600,
-			},
-		},
-	);
-	return await response.json();
+import { database } from "@/app/firebase";
+import {
+	addDoc,
+	collection,
+	getDoc,
+	getDocs,
+	doc,
+	deleteDoc,
+	updateDoc,
+} from "firebase/firestore";
+
+export const getProductsFromFirebase = async () => {
+	const response = collection(database, "products");
+	const responseData = await getDocs(response);
+	return responseData.docs.map((product) => {
+		return {
+			id: product.id,
+			...product.data(),
+		};
+	});
 };
 
-export const getProductById = async (productId) => {
-	const response = await fetch(
-		`${process.env.PRODUCT_API_URL}products/${productId}`,
-	);
-	if (response.status === 404) {
+export const getProductFromFirebase = async (productId) => {
+	const response = doc(database, "products", productId);
+	const responseData = await getDoc(response);
+	if (!responseData.exists()) {
 		return false;
 	}
-	return await response.json();
+	return {
+		id: responseData.id,
+		...responseData.data(),
+	};
 };
 
-export const searchProductByQuery = async (query) => {
-	const response = await fetch(
-		`${process.env.PRODUCT_API_URL}products/search?q=${query}`,
-	);
-	return await response.json();
+export const deleteProduct = async (productId) => {
+	const response = doc(database, "products", productId);
+	await deleteDoc(response);
 };
 
 export const addProduct = async (title, description, price, thumbnail) => {
-	const response = await fetch(`${process.env.PRODUCT_API_URL}products/add`, {
-		method: "POST",
-		headers: { "Content-Type": "application/json" },
-		body: JSON.stringify({
-			title: title,
-			description: description,
-			price: Number(price),
-			thumbnail: thumbnail,
-		}),
+	const response = collection(database, "products");
+	const newDoc = await addDoc(response, {
+		title: title,
+		description: description,
+		price: Number(price),
+		thumbnail: thumbnail,
 	});
-	return await response.json();
+	return {
+		id: newDoc.id,
+		title: title,
+		description: description,
+		price: Number(price),
+		thumbnail: thumbnail,
+	};
+};
+
+export const updateProduct = async (
+	productId,
+	title,
+	description,
+	price,
+	thumbnail,
+) => {
+	const response = doc(database, "products", productId);
+	await updateDoc(response, {
+		title: title,
+		description: description,
+		price: Number(price),
+		thumbnail: thumbnail,
+	});
 };

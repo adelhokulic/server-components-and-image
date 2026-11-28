@@ -445,31 +445,12 @@ a {
 	}
 }
 
-.product-category {
-	display: inline-block;
-	align-self: flex-start;
-	padding: 0.3rem 0.8rem;
-	color: var(--accent-text);
-	font-size: 0.75rem;
-	font-weight: 700;
-	letter-spacing: 0.08em;
-	text-transform: uppercase;
-	background: var(--accent-soft);
-	border-radius: 999px;
-}
-
 .product-title {
 	margin: 0;
 	font-size: clamp(1.75rem, 4vw, 2.4rem);
 	font-weight: 800;
 	letter-spacing: -0.03em;
 	line-height: 1.1;
-}
-
-.product-rating {
-	margin: 0;
-	color: #f59e0b;
-	font-weight: 700;
 }
 
 .product-description {
@@ -486,21 +467,6 @@ a {
 	padding: 1.25rem 0;
 	border-top: 1px solid var(--bs-border-color-translucent);
 	border-bottom: 1px solid var(--bs-border-color-translucent);
-}
-
-.tech-pill {
-	display: inline-block;
-	padding: 0.35rem 0.8rem;
-	font-size: 0.85rem;
-	font-weight: 600;
-	background: var(--bs-tertiary-bg);
-	border: 1px solid var(--bs-border-color);
-	border-radius: 999px;
-}
-
-.stock-text {
-	color: var(--bs-secondary-color);
-	font-size: 0.95rem;
 }
 
 .not-found {

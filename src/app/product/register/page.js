@@ -38,6 +38,10 @@ const Register = () => {
 			}),
 		});
 		const data = await response.json();
+		if (!response.ok) {
+			setErrorMessage(data.message);
+			return;
+		}
 		setAddedProduct(data);
 		setTitle("");
 		setDescription("");
